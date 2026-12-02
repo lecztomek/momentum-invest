@@ -1,5 +1,11 @@
 # momentum-invest
 
+## Naming and comments
+
+English only, always, no exceptions: file names, function and variable names, CLI
+flags, comments and docstrings. Text printed for the user stays Polish, like the rest
+of the panel. Do not retrofit existing Polish code — this binds new code only.
+
 ## Subagent delegation
 
 Default subagent model is Haiku (`CLAUDE_CODE_SUBAGENT_MODEL` in
