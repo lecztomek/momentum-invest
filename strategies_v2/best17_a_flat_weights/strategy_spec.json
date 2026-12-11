@@ -1,0 +1,137 @@
+{
+  "name": "best17_a_flat_weights_v0",
+  "hypothesis": "ZAPIS POMIARU - NIE KANDYDAT DO WDROZENIA, NIE REKOMENDACJA. User: \"mozna zerknac ale niech nie determinuje wyboru\" - ten plik ma utrwalic liczby, zeby nie trzeba bylo ich liczyc drugi raz, i NIE MA byc podstawa decyzji. PYTANIE USERA (2026-12-11, w trakcie trwajacej obsuwy): \"zeby inaczej byl liczony score jak wszystko leci a inaczej jak rosnie\" - promowac aktywa zmienne w okresach stabilnych, a stabilne w okresach spadkow. USTALENIE 1: polowa tej reguly juz dziala. W hossie aktywo o wysokiej becie ma najwyzsze ema7_16, wiec momentum samo daje mu 80% - \"promuj zmienne gdy rosnie\" jest realizowane za darmo. Nowa jest tylko druga polowa (odwrocenie preferencji w spadkach). USTALENIE 2: zmiennosc NIE jest sygnalem rezimu. Stosunek zmiennosci 60d IUIT:CSPX wynosi ~2:1 i w spokoju, i w panice (10 VI: 26,4/14,3; 10 X: 20,3/10,5; 10 XII: 35,5/18,3 - obie urosly w tej samej proporcji). Wagi inverse_vol stoja na ~34/66 przez caly rok, niezaleznie od rezimu. Miedzy rezimami zmienia sie ZNAK zwrotow, nie relatywna zmiennosc - wiec zaden \"sprytny score\" nie da zachowania zaleznego od rezimu bez JAWNEGO przelacznika. USTALENIE 3: kanarek nie nadaje sie na przelacznik biegu posredniego. Stan \"1 zly\" (z dwoch: vt.us, xlk.us) wystapil w 7 miesiacach na 223 (3,1%), w 4 epizodach, srednio 1,8 mies. W obecnej obsuwie kanarek pokazuje 0 zlych w KAZDYM miesiacu (2026-12: vt +2,19%, xlk +3,17%, prog -2%) - tego epizodu w ogole nie widzi. USTALENIE 4: w uniwersum best17 nie ma aktywa ochronnego. Od szczytu 2026-10-11 do 2026-12-10: IUIT -20,2%, CSPX -8,4%, CMOD -11,1%, IGLN -10,8%. Jedyna realna ochrona w tej nodze to gotowka (kanarek); obligacje sa w gpm, nie tutaj. Sufit kazdej zmiany scoringu to \"stracic mniej\", nie \"uciec\". POMIAR (2026-12-11, dane US do 2026-12-10, sama noga best17 = best17_a_day10 + best17_a_day25 usrednione 50/50, krzywa dzienna, PRZED podatkiem, okno 2008-06..2026-12 = 18,6 roku): rank 0.8/0.2 (PRODUKCJA) CAGR 17,33% MaxDD -28,27% Sharpe 0,983 Calmar 0,613 mult 18,98; rank 0.65/0.35 CAGR 16,39% MaxDD -26,60% Sharpe 1,001 Calmar 0,616 mult 16,38; rank 0.5/0.5 CAGR 15,41% MaxDD -24,95% Sharpe 0,999 Calmar 0,618 mult 14,00; inverse_vol(60d) CAGR 15,02% MaxDD -23,80% Sharpe 1,004 Calmar 0,631 mult 13,16. WNIOSEK 1: to jest POKRETLO, nie ulepszenie. Splaszczanie wag obniza CAGR monotonicznie (17,33 -> 15,02) i obsuwe monotonicznie (-28,27 -> -23,80), a Sharpe i Calmar stoja w miejscu (+0,02). Wymiana zwrotu na obsuwe jeden do jednego - wybor preferencji ryzyka, nie naprawa bledu. WNIOSEK 2 (najwazniejszy, przeciw hipotezie): splaszczanie NIE pomaga w zlych latach. Lata slabe dla produkcji, produkcja vs inverse_vol: 2008 -12,0 vs -12,2; 2011 +7,8 vs +0,9; 2015 +4,8 vs +3,3; 2016 +5,5 vs +5,1; 2018 -3,3 vs -4,3; 2022 +4,3 vs -1,1; 2026 -4,4 vs -2,8. W SZESCIU z SIEDMIU slabych lat splaszczanie bylo GORSZE. Jedyny rok, w ktorym wygrywa, to ten wlasnie trwajacy. Powod: wiekszosc bess jest szeroka (2011, 2022) i de-koncentracja nie ma dokad prowadzic; obecny epizod to specyficznie rozpakowanie wysokiej bety w techu - jedyny ksztalt spadku, w ktorym ta zmiana realnie pomaga. PELNA TABELA ROCZNA (0.8/0.2 | 0.65/0.35 | 0.5/0.5 | inverse_vol): 2008 -12,0|-12,1|-12,2|-12,2; 2009 34,3|35,1|35,9|35,6; 2010 22,0|19,8|17,5|16,6; 2011 7,8|4,4|1,0|0,9; 2012 5,9|7,5|9,1|9,7; 2013 25,0|25,3|25,7|25,9; 2014 15,2|16,0|16,8|16,6; 2015 4,8|4,2|3,5|3,3; 2016 5,5|5,4|5,2|5,1; 2017 30,6|28,8|26,9|25,7; 2018 -3,3|-3,6|-4,0|-4,3; 2019 43,6|39,1|34,7|32,3; 2020 31,1|28,2|25,1|22,3; 2021 33,1|30,2|27,4|28,6; 2022 4,3|1,2|-2,0|-1,1; 2023 28,1|30,6|33,2|30,7; 2024 20,4|21,4|22,4|21,5; 2025 41,2|37,3|33,5|33,5; 2026 -4,4|-3,8|-3,4|-2,8. UWAGA O 2025 (user: \"2025 to byl taki rok ktory pewnie sie nie powtorzy\"): na tej 18-letniej probce 2025 (+41,2%) NIE jest odstajacy - 2019 +43,6%, 2021 +33,1%, 2020 +31,1%, 2017 +30,6% sa tego samego rzedu. Ta noga ma takie lata regularnie i to one sa zrodlem jej CAGR. Wyrzucenie 2025 nie zmienia rankingu wariantow. (Inaczej jest w statystykach panelu, liczonych od 2018-06 - tam krotsza probka sprawia, ze 2025 niesie cala przewage nad indeksem; to realna slabosc TAMTYCH liczb, nie tych.) CZEGO TEN POMIAR NIE JEST: nie przeszedl procedury walk-forward (run_spec_runner), nie byl liczony na produkcyjnym polaczeniu gpm_uk_best17_a_day10/25 (tylko sama noga), i jest PRZED podatkiem - a splaszczenie wag podnosi turnover, wiec po podatku roznica bedzie mniejsza niz tutaj. OSTRZEZENIE METODOLOGICZNE: pomiar powstal W TRAKCIE obsuwy, ktora jest jedynym epizodem wygrywajacym dla splaszczonych wag. Przeliczenie tego PO zakonczeniu epizodu pokaze splaszczone warianty lepiej, niz zasluguja - to bedzie dopasowanie do probki, nie potwierdzenie. Jedyny uczciwy test to walk-forward na danych sprzed 2026-10.",
+  "universe": [
+    "xlk.us",
+    "ivv.us",
+    "dbc.us",
+    "iau.us",
+    "vt.us"
+  ],
+  "blocks": {
+    "data_loader": "stooq_csv",
+    "data_cleaner": "trim_and_interpolate",
+    "asset_scoring": "weighted_sum",
+    "selector": "top_n",
+    "alpha_weighting": "inverse_vol",
+    "portfolio_risk_engine": "rebound_starter",
+    "overlays": "none",
+    "execution": "score_gap_hysteresis",
+    "reporting": "monthly_csv_export"
+  },
+  "base_params": {
+    "data_loader": {
+      "data_dir": "data/us",
+      "frequency": "monthly"
+    },
+    "data_cleaner": {},
+    "indicators": {
+      "ema7_16": {
+        "impl": "ema_ratio_monthly",
+        "fast_span": 7,
+        "slow_span": 16
+      },
+      "ema5_12": {
+        "impl": "ema_ratio_monthly",
+        "fast_span": 5,
+        "slow_span": 12
+      },
+      "mom_r3": {
+        "impl": "momentum_month_end",
+        "window": 3
+      },
+      "mom_r3_gate": {
+        "impl": "momentum_monthly",
+        "window": 3
+      },
+      "vol60": {
+        "impl": "volatility_daily",
+        "window": 60
+      }
+    },
+    "asset_filters": {
+      "canary": {
+        "impl": "canary_regime_gate",
+        "canary_assets": [
+          "vt.us",
+          "xlk.us"
+        ],
+        "indicator_key": "ema5_12",
+        "bad_threshold": -0.02,
+        "max_bad_count": 0,
+        "target_assets": [
+          "xlk.us",
+          "ivv.us",
+          "dbc.us",
+          "iau.us"
+        ]
+      },
+      "iau_gate": {
+        "impl": "indicator_positive",
+        "indicator_key": "mom_r3_gate",
+        "threshold": 0.01,
+        "assets": [
+          "iau.us"
+        ]
+      },
+      "dbc_gate": {
+        "impl": "indicator_positive",
+        "indicator_key": "mom_r3_gate",
+        "threshold": 0.01,
+        "assets": [
+          "dbc.us"
+        ]
+      },
+      "require_positive_score": {
+        "impl": "indicator_positive",
+        "indicator_key": "ema7_16",
+        "threshold": 0.0,
+        "assets": [
+          "xlk.us",
+          "ivv.us",
+          "dbc.us",
+          "iau.us"
+        ]
+      },
+      "exclude_canary_from_selection": {
+        "impl": "never_eligible",
+        "assets": [
+          "vt.us"
+        ]
+      }
+    },
+    "asset_scoring": {
+      "weights": {
+        "ema7_16": 1.0
+      }
+    },
+    "selector": {
+      "top_n": 2
+    },
+    "alpha_weighting": {
+      "volatility_key": "vol60"
+    },
+    "portfolio_risk_engine": {
+      "rebound_ticker": "vt.us",
+      "indicator_key": "mom_r3",
+      "threshold": 0.05
+    },
+    "execution": {
+      "min_score_gap": 0.005,
+      "cost_bps": 40,
+      "full_position_size": 2
+    },
+    "reporting": {
+      "output_path": "results/monthly/best17_a_flat_weights.csv",
+      "annual_tax_rate": 0.19
+    }
+  },
+  "allowed_param_families": {
+    "alpha_weighting": {
+      "volatility_key": [
+        "vol60"
+      ]
+    }
+  },
+  "created_at": "2026-12-11"
+}
