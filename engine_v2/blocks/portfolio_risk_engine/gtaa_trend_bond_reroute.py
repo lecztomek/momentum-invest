@@ -26,6 +26,11 @@ params:
     bond_fallback_asset (str, wymagane) - ticker obligacji, do ktorego trafia kapital "poza trendem"
                                            (musi byc kolumna w target_weights - np. wykluczony z
                                            normalnej selekcji przez `never_eligible`)
+    execution_day_of_month (int, opcjonalne) - gdy podany, filtr trendu liczy sie na cenie z dnia
+                                           wykonania tego samego miesiaca zamiast z konca
+                                           poprzedniego (patrz `_month_end_common.py`); MUSI
+                                           zgadzac sie z `data_loader`. Brak = zachowanie
+                                           dotychczasowe, wiec istniejace spece sie nie zmieniaja.
 """
 
 from __future__ import annotations
@@ -34,7 +39,7 @@ from typing import Any, Dict
 
 import pandas as pd
 
-from engine_v2.blocks.indicators._month_end_common import month_end_prices, shift_to_next_month_start
+from engine_v2.blocks.indicators._month_end_common import anchored_prices, label_to_execution_month
 from engine_v2.blocks.portfolio_risk_engine import REGISTRY
 from engine_v2.registry import register
 from engine_v2.types import IndicatorSet, MarketData, ScoreMatrix, TargetWeights
@@ -61,9 +66,13 @@ def gtaa_trend_bond_reroute(
             f"(dostepne: {sorted(target_weights.columns)})."
         )
 
-    month_end = month_end_prices(market_data.prices)
-    sma = month_end.rolling(window=sma_window, min_periods=sma_window).mean()
-    trend_ok = shift_to_next_month_start(month_end > sma)
+    # Bez `execution_day_of_month` zachowanie jest dotychczasowe (ceny konca miesiaca, etykieta
+    # przesunieta na start nastepnego). Z parametrem filtr trendu liczy sie na cenie DNIA
+    # WYKONANIA tego samego miesiaca - inaczej w modelu transzowym scoring (zakotwiczony na
+    # 10/25) i filtr trendu (koniec poprzedniego miesiaca) opisuja rozne momenty.
+    anchored = anchored_prices(market_data.prices, params)
+    sma = anchored.rolling(window=sma_window, min_periods=sma_window).mean()
+    trend_ok = label_to_execution_month(anchored > sma, params)
 
     out = target_weights.copy()
     tickers = [c for c in target_weights.columns if c not in ("_CASH", bond_fallback_asset)]

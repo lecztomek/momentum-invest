@@ -1,0 +1,119 @@
+{
+  "name": "best17_b_day25_v0",
+  "hypothesis": "Wariant transzowy `best17_b` na dzien 25 miesiaca - potrzebny, zeby zmierzyc go jako TRZECIA NOGE w dwutranszowym portfelu usera na TYCH SAMYCH kotwicach co nogi produkcyjne (patrz strategies_v2/gpm_uk_best17_a_day10_third_leg - mieszanie serii o roznych kotwicach zanizalo korelacje i zawyzalo korzysc). Identyczny z `best17_b` poza `execution_day_of_month` w data_loader i w obu wskaznikach (mom_9, ema7_16); portfolio_risk_engine to `none`, a filtry czytaja wskazniki, wiec nic wiecej nie wymaga kotwicy. Oryginal: Strategia B uzytkownika - rotacja sektorowa na 6 ETF (XLP/XLV/XLF/XLE/XLI/RSP). Kanarek: EMA7>EMA16 na XLI ORAZ XLP jednoczesnie (oba warunki musza byc spelnione, inaczej 100% cash) - w odroznieniu od",
+  "universe": [
+    "xlp.us",
+    "xlv.us",
+    "xlf.us",
+    "xle.us",
+    "xli.us",
+    "rsp.us"
+  ],
+  "blocks": {
+    "data_loader": "stooq_csv",
+    "data_cleaner": "trim_and_interpolate",
+    "asset_scoring": "weighted_sum",
+    "selector": "top_n",
+    "alpha_weighting": "rank_weights",
+    "portfolio_risk_engine": "none",
+    "overlays": "none",
+    "execution": "score_gap_hysteresis",
+    "reporting": "monthly_csv_export"
+  },
+  "base_params": {
+    "data_loader": {
+      "data_dir": "data/us",
+      "frequency": "monthly",
+      "execution_day_of_month": 25
+    },
+    "data_cleaner": {},
+    "indicators": {
+      "mom_9": {
+        "impl": "momentum_monthly",
+        "window": 9,
+        "execution_day_of_month": 25
+      },
+      "ema7_16": {
+        "impl": "ema_ratio_monthly",
+        "fast_span": 7,
+        "slow_span": 16,
+        "execution_day_of_month": 25
+      }
+    },
+    "asset_filters": {
+      "canary": {
+        "impl": "canary_regime_gate",
+        "canary_assets": [
+          "xli.us",
+          "xlp.us"
+        ],
+        "indicator_key": "ema7_16",
+        "bad_threshold": 0.0,
+        "max_bad_count": 0,
+        "target_assets": [
+          "xlp.us",
+          "xlv.us",
+          "xlf.us",
+          "xle.us",
+          "xli.us",
+          "rsp.us"
+        ]
+      },
+      "positive_momentum": {
+        "impl": "indicator_positive",
+        "indicator_key": "mom_9",
+        "threshold": 0.0,
+        "assets": [
+          "xlp.us",
+          "xlv.us",
+          "xlf.us",
+          "xle.us",
+          "xli.us",
+          "rsp.us"
+        ]
+      }
+    },
+    "asset_scoring": {
+      "weights": {
+        "mom_9": 1.0
+      }
+    },
+    "selector": {
+      "top_n": 2
+    },
+    "alpha_weighting": {
+      "weights": [
+        0.5,
+        0.5
+      ]
+    },
+    "execution": {
+      "min_score_gap": 0.03,
+      "full_position_size": 2,
+      "cost_bps": 40,
+      "frequency": "monthly"
+    },
+    "reporting": {
+      "output_path": "results/monthly/best17_b_day25.csv",
+      "annual_tax_rate": 0.19
+    }
+  },
+  "allowed_param_families": {
+    "execution": {
+      "min_score_gap": [
+        0.0,
+        0.01,
+        0.03,
+        0.05
+      ]
+    },
+    "indicators": {
+      "mom_9.window": [
+        6,
+        9,
+        12
+      ]
+    }
+  },
+  "created_at": "2026-07-11"
+}
