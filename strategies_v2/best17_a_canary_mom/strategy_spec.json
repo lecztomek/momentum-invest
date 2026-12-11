@@ -1,0 +1,164 @@
+{
+    "name": "best17_a_canary_mom_v0",
+    "hypothesis": "HIPOTEZA NIEPRZEPUSZCZONA PRZEZ PROCEDURE - zapis pomiaru, nie kandydat do wdrozenia. Produkcyjny kanarek (`ema5_12` na vt.us+xlk.us, prog -2%, max_bad_count=0) jest detektorem KRACHU, nie bessy: zeby zapalil sie w jednym miesiacu, VT albo XLK musi spasc o okolo 17%, a przy osuwaniu -4..-5% miesiecznie potrzebuje DWOCH miesiecy (pomiar na kotwicy 2026-12-10). Dlatego w bessie 2022 zapalil sie dopiero w czerwcu, a w obsunieciu, ktore zaczelo sie 2026-10-11, do 11 grudnia nie zapalil sie wcale - noga best17 stracila 19,85%, podczas gdy gpm_uk, wyprowadzony do obligacji 12 pazdziernika, zarobil 0,70%. WARIANT: ten sam blok `canary_regime_gate`, ale na `momentum_avg_month_end` (okna 1/3/6/12, ten sam wskaznik co `r` w gpm) zamiast na stosunku EMA. Skala jest inna, wiec prog -2% nie przenosi sie 1:1; najlepszy w pomiarze byl -1%. POMIAR 2026-11-25, dane US 2007-2026, portfel gpm_mid_10+best17, obie transze 50/50, po podatku 19%, krzywa liczona z POPRAWNYM execution_day_of_month (patrz wycofanie breadth gate - poprzedni pomiar tego samego rodzaju byl bledny przez domyslne day=1): ema5/12 -2% (produkcja) CAGR 8,85% MaxDD -14,93% Calmar 0,593; mom 1/3/6/12 prog 0% CAGR 6,64% MaxDD -11,08%; prog -1% CAGR 7,34% MaxDD -11,08% Calmar 0,662; prog -2% CAGR 7,39% MaxDD -11,08% Calmar 0,667; okna 3/6/12 CAGR 6,95% MaxDD -11,72%; okna 1/3/6 CAGR 5,54% MaxDD -13,68%. KRYZYSY (prog -1% vs produkcja): GFC 08-09 +0,60% vs -5,10%; COVID 2020 +6,51% vs +14,74%; bessa 2022 -3,43% vs -2,41%; 2026 (VIII-XII) -2,87% vs -5,22%. ROK PO ROKU: wariant wygrywa w 2008 (+2,28 vs -3,52), 2018 (+1,95 vs -2,41) i 2026 (+7,92 vs +5,31), a przegrywa w OSMIU latach, w tym w kazdym silnym odbiciu: 2009 (3,88 vs 11,98), 2019 (14,68 vs 21,70), 2020 (9,56 vs 18,02), 2023 (8,51 vs 12,92), 2025 (18,22 vs 23,28). To jest istota tego wyboru, nie szczegol: szybszy kanarek wychodzi wczesniej I WRACA POZNIEJ. Siedzi w gotowce 49 miesiecy na 221 (22,2%) zamiast 24 (10,9%). User (2026-12-11): 'moze nie jest tak zle, bo jak wjedzie odbicie mocne, to nie uciekniemy' - pomiar to potwierdza. TEST ODCHUDZENIA: wariant nie jest tylko 'tym samym, ale mniej'. Przy tym samym obsunieciu zwykle zmniejszenie pozycji daje mniej: prod*75% CAGR 6,68% MaxDD -11,30% Calmar 0,592, prod*80% CAGR 7,12% MaxDD -12,03%; wariant 7,34% przy -11,08% i Calmar 0,662. Przewaga realna, ale waska: +0,66 pp CAGR. I wylacznie w ogonie - CAGR/zmiennosc jest GORSZY (0,772 vs 0,825), a czas pod kreska praktycznie bez zmian (90,5% vs 89,2%). Kupuje plytsza najglebsza dziure, placac codzienna szarpanina. CZEGO NIE ZROBIONO: walk-forward przez run_spec_runner. Bez tego nie wiadomo, czy prog -1% nie jest dopasowany do probki - roznica miedzy -1% a -2% to 0,05 pp CAGR, czyli wybor 'na oko' bylby dopasowaniem. NIE MIERZYC TEGO PONOWNIE NA DANYCH PO LISTOPADZIE 2026 jako 'potwierdzenia': ocena mechanizmu obronnego tuz po okresie, w ktorym by pomogl, to podrecznikowe dopasowanie do przeszlosci. Wlasciwa ocena to walk-forward, ktory wazy krachy i odbicia razem.",
+    "universe": [
+        "xlk.us",
+        "ivv.us",
+        "dbc.us",
+        "iau.us",
+        "vt.us"
+    ],
+    "blocks": {
+        "data_loader": "stooq_csv",
+        "data_cleaner": "trim_and_interpolate",
+        "asset_scoring": "weighted_sum",
+        "selector": "top_n",
+        "alpha_weighting": "rank_weights",
+        "portfolio_risk_engine": "rebound_starter",
+        "overlays": "none",
+        "execution": "score_gap_hysteresis",
+        "reporting": "monthly_csv_export"
+    },
+    "base_params": {
+        "data_loader": {
+            "data_dir": "data/us",
+            "frequency": "monthly",
+            "execution_day_of_month": 25
+        },
+        "data_cleaner": {},
+        "indicators": {
+            "ema7_16": {
+                "impl": "ema_ratio_monthly",
+                "fast_span": 7,
+                "slow_span": 16,
+                "execution_day_of_month": 25
+            },
+            "ema5_12": {
+                "impl": "ema_ratio_monthly",
+                "fast_span": 5,
+                "slow_span": 12,
+                "execution_day_of_month": 25
+            },
+            "mom_r3": {
+                "impl": "momentum_monthly",
+                "window": 3,
+                "execution_day_of_month": 25
+            },
+            "mom_r3_gate": {
+                "impl": "momentum_monthly",
+                "window": 3,
+                "execution_day_of_month": 25
+            },
+            "kan_r": {
+                "impl": "momentum_avg_month_end",
+                "windows": [
+                    1,
+                    3,
+                    6,
+                    12
+                ],
+                "execution_day_of_month": 25
+            }
+        },
+        "asset_filters": {
+            "canary": {
+                "impl": "canary_regime_gate",
+                "canary_assets": [
+                    "vt.us",
+                    "xlk.us"
+                ],
+                "indicator_key": "kan_r",
+                "bad_threshold": -0.01,
+                "max_bad_count": 0,
+                "target_assets": [
+                    "xlk.us",
+                    "ivv.us",
+                    "dbc.us",
+                    "iau.us"
+                ]
+            },
+            "iau_gate": {
+                "impl": "indicator_positive",
+                "indicator_key": "mom_r3_gate",
+                "threshold": 0.01,
+                "assets": [
+                    "iau.us"
+                ]
+            },
+            "dbc_gate": {
+                "impl": "indicator_positive",
+                "indicator_key": "mom_r3_gate",
+                "threshold": 0.01,
+                "assets": [
+                    "dbc.us"
+                ]
+            },
+            "require_positive_score": {
+                "impl": "indicator_positive",
+                "indicator_key": "ema7_16",
+                "threshold": 0.0,
+                "assets": [
+                    "xlk.us",
+                    "ivv.us",
+                    "dbc.us",
+                    "iau.us"
+                ]
+            },
+            "exclude_canary_from_selection": {
+                "impl": "never_eligible",
+                "assets": [
+                    "vt.us"
+                ]
+            }
+        },
+        "asset_scoring": {
+            "weights": {
+                "ema7_16": 1.0
+            }
+        },
+        "selector": {
+            "top_n": 2
+        },
+        "alpha_weighting": {
+            "weights": [
+                0.8,
+                0.2
+            ],
+            "redistribute_if_short": true
+        },
+        "portfolio_risk_engine": {
+            "rebound_ticker": "vt.us",
+            "indicator_key": "mom_r3",
+            "threshold": 0.05
+        },
+        "execution": {
+            "min_score_gap": 0.005,
+            "cost_bps": 40,
+            "full_position_size": 2
+        },
+        "reporting": {
+            "output_path": "results/monthly/best17_a_day25.csv",
+            "annual_tax_rate": 0.19
+        }
+    },
+    "allowed_param_families": {
+        "execution": {
+            "min_score_gap": [
+                0.0,
+                0.0025,
+                0.005,
+                0.0075,
+                0.01
+            ]
+        },
+        "asset_filters": {
+            "canary.bad_threshold": [
+                0.0,
+                -0.01,
+                -0.02,
+                -0.03
+            ]
+        }
+    },
+    "created_at": "2026-12-11"
+}
