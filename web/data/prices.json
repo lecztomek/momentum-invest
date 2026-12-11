@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26T08:39:11Z",
+ "generated": "2026-12-11T00:22:54Z",
  "feed": {
   "source": "repo + wpisy reczne",
   "fetched": "2026-11-25"
@@ -74,7 +74,12 @@
    "UK"
   ]
  ],
- "missing": [],
+ "missing": [
+  {
+   "date": "2026-12-10",
+   "why": "rebalans 10-tego"
+  }
+ ],
  "series": {
   "10": {
    "dates": [
