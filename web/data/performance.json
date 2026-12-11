@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-27T09:20:50Z",
+ "generated": "2026-12-11T10:09:04Z",
  "source": "engine_v2 / gpm_uk_best17_a_day10 + gpm_uk_best17_a_day25",
  "currency": "waluta notowan",
  "net_of_costs": true,
  "pre_tax": false,
  "monthly_pre_tax": true,
  "note": "polowa kapitalu w transzy 10-tego, polowa w 25-tego; okres transzy biegnie od jej dnia do jej dnia, nie od 1-szego do 1-szego. Metryki i wykresy po podatku; siatka miesieczna przed - podatek pobiera sie raz w roku, wiec nie da sie go rozlozyc na miesiace bez zmyslania.",
- "months": 101,
+ "months": 102,
  "monthly": {
   "2018": [
    null,
@@ -131,40 +131,40 @@
    2.39,
    0.96,
    -6.97,
-   null,
+   -3.77,
    null
   ]
  },
  "tax_rate": 0.19,
  "metrics": {
-  "cagr": 0.121973,
+  "cagr": 0.116742,
   "max_drawdown": -0.157995,
-  "sharpe": 0.95649,
-  "calmar": 0.772006,
-  "annual_turnover": 2.649782,
+  "sharpe": 0.914842,
+  "calmar": 0.738895,
+  "annual_turnover": 2.623069,
   "max_consecutive_negative_months": 4,
   "max_time_underwater_months": 7,
   "best_year_return": 0.225106,
   "worst_year_return": -0.050444,
-  "multiple": 2.646748,
+  "multiple": 2.555736,
   "from": "2018-06-11",
-  "to": "2026-11-25"
+  "to": "2026-12-10"
  },
  "metrics_pre_tax": {
-  "cagr": 0.146711,
+  "cagr": 0.143561,
   "max_drawdown": -0.157995,
-  "sharpe": 1.150696,
-  "calmar": 0.92858,
-  "annual_turnover": 2.649782,
+  "sharpe": 1.123721,
+  "calmar": 0.908644,
+  "annual_turnover": 2.623069,
   "max_consecutive_negative_months": 4,
   "max_time_underwater_months": 7,
   "best_year_return": 0.277909,
   "worst_year_return": -0.050444,
-  "multiple": 3.182845,
+  "multiple": 3.126839,
   "from": "2018-06-11",
-  "to": "2026-11-25"
+  "to": "2026-12-10"
  },
- "positive_months": 70.3,
+ "positive_months": 69.6,
  "drawdown": {
   "dates": [
    "2018-06-17",
@@ -608,7 +608,9 @@
    "2026-11-08",
    "2026-11-15",
    "2026-11-22",
-   "2026-11-29"
+   "2026-11-29",
+   "2026-12-06",
+   "2026-12-13"
   ],
   "dd": [
    -0.27,
@@ -1051,8 +1053,10 @@
    -3.75,
    -7.87,
    -6.92,
-   -9.3,
-   -8.5
+   -11.43,
+   -9.92,
+   -9.39,
+   -11.65
   ]
  },
  "benchmarks": [
@@ -1062,35 +1066,35 @@
    "label": "S&P 500",
    "note": "CSPX, Acc",
    "from": "2018-06-11",
-   "to": "2026-11-25",
+   "to": "2026-12-10",
    "pelne_okno": true,
    "metrics": {
-    "cagr": 0.112613,
+    "cagr": 0.114112,
     "max_drawdown": -0.285535,
-    "sharpe": 0.786164,
-    "calmar": 0.394391,
+    "sharpe": 0.793633,
+    "calmar": 0.399642,
     "annual_turnover": 0.0,
     "max_consecutive_negative_months": 3,
     "max_time_underwater_months": 23,
     "best_year_return": 0.251303,
     "worst_year_return": -0.165708,
-    "multiple": 2.465705,
+    "multiple": 2.505041,
     "from": "2018-06-11",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    },
    "metrics_pre_tax": {
-    "cagr": 0.129918,
+    "cagr": 0.131531,
     "max_drawdown": -0.33905,
-    "sharpe": 0.785431,
-    "calmar": 0.383184,
+    "sharpe": 0.792535,
+    "calmar": 0.387941,
     "annual_turnover": 0.0,
     "max_consecutive_negative_months": 3,
     "max_time_underwater_months": 23,
     "best_year_return": 0.305535,
     "worst_year_return": -0.187224,
-    "multiple": 2.809512,
+    "multiple": 2.858075,
     "from": "2018-06-11",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    }
   },
   {
@@ -1099,35 +1103,35 @@
    "label": "Świat",
    "note": "VWRA, Acc",
    "from": "2019-07-26",
-   "to": "2026-11-25",
+   "to": "2026-12-10",
    "pelne_okno": false,
    "metrics": {
-    "cagr": 0.095566,
+    "cagr": 0.098224,
     "max_drawdown": -0.277404,
-    "sharpe": 0.6972,
-    "calmar": 0.3445,
+    "sharpe": 0.712465,
+    "calmar": 0.354083,
     "annual_turnover": 0.0,
-    "max_consecutive_negative_months": 3,
+    "max_consecutive_negative_months": 4,
     "max_time_underwater_months": 23,
     "best_year_return": 0.197824,
     "worst_year_return": -0.156281,
-    "multiple": 1.953152,
+    "multiple": 1.995845,
     "from": "2019-07-26",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    },
    "metrics_pre_tax": {
-    "cagr": 0.111874,
+    "cagr": 0.114828,
     "max_drawdown": -0.336152,
-    "sharpe": 0.696236,
-    "calmar": 0.332808,
+    "sharpe": 0.710614,
+    "calmar": 0.341596,
     "annual_turnover": 0.0,
-    "max_consecutive_negative_months": 3,
+    "max_consecutive_negative_months": 4,
     "max_time_underwater_months": 23,
     "best_year_return": 0.224487,
     "worst_year_return": -0.181096,
-    "multiple": 2.176731,
+    "multiple": 2.229439,
     "from": "2019-07-26",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    }
   }
  ],
@@ -1574,7 +1578,9 @@
    "2026-11-08",
    "2026-11-15",
    "2026-11-22",
-   "2026-11-29"
+   "2026-11-29",
+   "2026-12-06",
+   "2026-12-13"
   ],
   "strategy": [
    0.9987,
@@ -2016,9 +2022,11 @@
    2.8062,
    2.7842,
    2.6803,
-   2.6964,
-   2.6237,
-   2.6467
+   2.6999,
+   2.5621,
+   2.6184,
+   2.621,
+   2.5557
   ],
   "cspx": [
    0.9956,
@@ -2462,7 +2470,9 @@
    2.5988,
    2.6324,
    2.4793,
-   2.4657
+   2.5514,
+   2.5659,
+   2.505
   ],
   "vwra": [
    null,
@@ -2906,25 +2916,27 @@
    2.3026,
    2.3304,
    2.1894,
-   2.1817
+   2.2574,
+   2.2803,
+   2.2294
   ]
  },
  "legs": {
   "best17": {
    "label": "BEST17",
    "metrics": {
-    "cagr": 0.203662,
+    "cagr": 0.20111,
     "max_drawdown": -0.282718,
-    "sharpe": 0.96764,
-    "calmar": 0.720371,
+    "sharpe": 0.955493,
+    "calmar": 0.711347,
     "annual_turnover": 0.0,
     "max_consecutive_negative_months": 3,
     "max_time_underwater_months": 7,
     "best_year_return": 0.436487,
     "worst_year_return": -0.11888,
-    "multiple": 4.795606,
+    "multiple": 4.745897,
     "from": "2018-06-11",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    },
    "growth": [
     1.0023,
@@ -3368,7 +3380,9 @@
     5.0945,
     5.2034,
     4.6334,
-    4.7956
+    4.9155,
+    4.9347,
+    4.7459
    ],
    "drawdown": {
     "dates": [
@@ -3813,7 +3827,9 @@
      "2026-11-08",
      "2026-11-15",
      "2026-11-22",
-     "2026-11-29"
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-13"
     ],
     "dd": [
      -0.48,
@@ -4257,7 +4273,9 @@
      -16.59,
      -14.37,
      -23.24,
-     -20.55
+     -20.55,
+     -18.25,
+     -21.38
     ]
    },
    "years": {
@@ -4269,24 +4287,24 @@
     "2023": 28.07,
     "2024": 20.4,
     "2025": 41.17,
-    "2026": -3.36
+    "2026": -4.36
    }
   },
   "gpm": {
    "label": "GPM",
    "metrics": {
-    "cagr": 0.077423,
+    "cagr": 0.076845,
     "max_drawdown": -0.097009,
-    "sharpe": 0.964203,
-    "calmar": 0.798096,
+    "sharpe": 0.959476,
+    "calmar": 0.792137,
     "annual_turnover": 0.0,
     "max_consecutive_negative_months": 4,
     "max_time_underwater_months": 28,
-    "best_year_return": 0.216095,
+    "best_year_return": 0.214275,
     "worst_year_return": -0.058409,
-    "multiple": 1.878868,
+    "multiple": 1.876056,
     "from": "2018-06-11",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    },
    "growth": [
     0.9962,
@@ -4730,7 +4748,9 @@
     1.877,
     1.8673,
     1.8764,
-    1.8789
+    1.8757,
+    1.8751,
+    1.8761
    ],
    "drawdown": {
     "dates": [
@@ -5175,7 +5195,9 @@
      "2026-11-08",
      "2026-11-15",
      "2026-11-22",
-     "2026-11-29"
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-13"
     ],
     "dd": [
      -0.47,
@@ -5619,7 +5641,9 @@
      0.0,
      -0.52,
      -0.5,
-     -0.08
+     -0.22,
+     -0.45,
+     -0.27
     ]
    },
    "years": {
@@ -5631,24 +5655,24 @@
     "2023": 2.39,
     "2024": 8.75,
     "2025": 15.76,
-    "2026": 21.5
+    "2026": 21.32
    }
   },
   "portfel": {
    "label": "Obie nogi",
    "metrics": {
-    "cagr": 0.146711,
+    "cagr": 0.143561,
     "max_drawdown": -0.157995,
-    "sharpe": 1.150696,
-    "calmar": 0.92858,
-    "annual_turnover": 2.649782,
+    "sharpe": 1.123721,
+    "calmar": 0.908644,
+    "annual_turnover": 2.623069,
     "max_consecutive_negative_months": 4,
     "max_time_underwater_months": 7,
     "best_year_return": 0.277909,
     "worst_year_return": -0.050444,
-    "multiple": 3.182845,
+    "multiple": 3.126839,
     "from": "2018-06-11",
-    "to": "2026-11-25"
+    "to": "2026-12-10"
    },
    "growth": [
     0.9987,
@@ -6090,9 +6114,11 @@
     3.3746,
     3.3481,
     3.2232,
-    3.2426,
-    3.1551,
-    3.1828
+    3.2468,
+    3.0811,
+    3.1488,
+    3.1519,
+    3.1268
    ],
    "drawdown": {
     "dates": [
@@ -6537,7 +6563,9 @@
      "2026-11-08",
      "2026-11-15",
      "2026-11-22",
-     "2026-11-29"
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-13"
     ],
     "dd": [
      -0.27,
@@ -6980,8 +7008,10 @@
      -3.75,
      -7.87,
      -6.92,
-     -9.3,
-     -8.5
+     -11.43,
+     -9.92,
+     -9.39,
+     -10.11
     ]
    },
    "years": {
@@ -6993,7 +7023,7 @@
     "2023": 14.82,
     "2024": 14.71,
     "2025": 27.78,
-    "2026": 11.58
+    "2026": 9.62
    }
   }
  },

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26T08:39:10Z",
+ "generated": "2026-12-11T10:08:55Z",
  "source": "engine_v2 / strategies_v2/gpm_uk_best17_a_day10 + strategies_v2/gpm_uk_best17_a_day25",
  "config_hash": "cb573945",
  "universe": [
@@ -40,17 +40,17 @@
  ],
  "signals": [
   {
-   "date": "2026-11-10",
-   "period": "2026-11-01",
+   "date": "2026-12-10",
+   "period": "2026-12-01",
    "tranche": 10,
    "best17": {
     "mode": "RISK",
     "picks": [
      "IUIT",
-     "CMOD"
+     "CSPX"
     ],
     "weights": {
-     "CMOD": 0.2,
+     "CSPX": 0.2,
      "IUIT": 0.8
     }
    },
@@ -84,8 +84,59 @@
    }
   }
  ],
- "awaiting": [],
+ "awaiting": [
+  {
+   "tranche": 25,
+   "period": "2026-12-01",
+   "last": "2026-12-10",
+   "reason": "brak sesji 25-tego lub pozniej - dane koncza sie na 2026-12-10"
+  }
+ ],
  "history": [
+  {
+   "date": "2026-12-10",
+   "tranche": 10,
+   "best17": "RISK",
+   "gpm": "RISK",
+   "picks": "IUIT / CSPX",
+   "note": "+ CSPX · − CMOD",
+   "bought": [
+    {
+     "t": "CSPX",
+     "pp": 10.0
+    }
+   ],
+   "sold": [
+    {
+     "t": "CMOD",
+     "pp": 10.0
+    }
+   ],
+   "cash": 0.0,
+   "cash_prev": 0.0,
+   "legs": {
+    "best17": {
+     "bought": [
+      {
+       "t": "CSPX",
+       "pp": 20.0
+      }
+     ],
+     "sold": [
+      {
+       "t": "CMOD",
+       "pp": 20.0
+      }
+     ],
+     "cash": 0.0
+    },
+    "gpm": {
+     "bought": [],
+     "sold": [],
+     "cash": 0.0
+    }
+   }
+  },
   {
    "date": "2026-11-25",
    "tranche": 25,
@@ -469,30 +520,6 @@
      "cash": 0.0
     }
    }
-  },
-  {
-   "date": "2026-08-10",
-   "tranche": 10,
-   "best17": "RISK",
-   "gpm": "RISK",
-   "picks": "IUIT / CSPX",
-   "note": "bez zmian",
-   "bought": [],
-   "sold": [],
-   "cash": 0.0,
-   "cash_prev": 0.0,
-   "legs": {
-    "best17": {
-     "bought": [],
-     "sold": [],
-     "cash": 0.0
-    },
-    "gpm": {
-     "bought": [],
-     "sold": [],
-     "cash": 0.0
-    }
-   }
   }
  ],
  "diagnostics": {
@@ -501,35 +528,35 @@
     {
      "t": "DBC",
      "exec": "CMOD",
-     "score": 9.64,
-     "gate": "ok",
-     "weight": 0.2
+     "score": 7.91,
+     "gate": "no",
+     "weight": 0.0
     },
     {
      "t": "XLK",
      "exec": "IUIT",
-     "score": 9.57,
+     "score": 6.65,
      "gate": "ok",
      "weight": 0.8
     },
     {
      "t": "IVV",
      "exec": "CSPX",
-     "score": 5.96,
+     "score": 4.47,
      "gate": "ok",
-     "weight": 0.0
+     "weight": 0.2
     },
     {
      "t": "VT",
      "exec": "VWRA",
-     "score": 5.81,
+     "score": 4.33,
      "gate": "canary",
      "weight": 0.0
     },
     {
      "t": "IAU",
      "exec": "IGLN",
-     "score": 3.14,
+     "score": 0.99,
      "gate": "no",
      "weight": 0.0
     }
@@ -538,7 +565,6 @@
    "canary": {
     "threshold": -2.0,
     "months": [
-     "2024-12",
      "2025-01",
      "2025-02",
      "2025-03",
@@ -561,10 +587,10 @@
      "2026-08",
      "2026-09",
      "2026-10",
-     "2026-11"
+     "2026-11",
+     "2026-12"
     ],
     "vt": [
-     5.47,
      4.38,
      4.45,
      3.37,
@@ -587,10 +613,10 @@
      5.94,
      5.44,
      5.04,
-     4.01
+     4.01,
+     2.19
     ],
     "xlk": [
-     6.57,
      5.59,
      5.34,
      2.78,
@@ -613,45 +639,40 @@
      10.64,
      9.9,
      10.06,
-     6.85
+     6.85,
+     3.17
     ]
    },
    "progi": [
     {
      "status": "ok",
-     "title": "DBC przed XLK",
+     "title": "XLK przed IVV",
      "sub": "przewaga w rankingu",
-     "value": "+0,07 pp"
-    },
-    {
-     "status": "ok",
-     "title": "XLK utrzymuje 2. miejsce",
-     "sub": "nad IVV, pierwszym poza podium",
-     "value": "+3,61 pp"
+     "value": "+2,18 pp"
     },
     {
      "status": "no",
      "title": "IAU pod bramką 3m",
-     "sub": "momentum −8,21% wobec progu +1,00%",
-     "value": "−9,21 pp"
+     "sub": "momentum −14,67% wobec progu +1,00%",
+     "value": "−15,67 pp"
     },
     {
-     "status": "ok",
-     "title": "DBC nad bramką 3m",
-     "sub": "momentum +2,77% wobec progu +1,00%",
-     "value": "+1,77 pp"
+     "status": "no",
+     "title": "DBC pod bramką 3m",
+     "sub": "momentum −12,82% wobec progu +1,00%",
+     "value": "−13,82 pp"
     },
     {
      "status": "nr",
      "title": "Kanarek VT",
-     "sub": "+4,01% wobec progu −2,00%",
-     "value": "+6,01 pp"
+     "sub": "+2,19% wobec progu −2,00%",
+     "value": "+4,19 pp"
     },
     {
      "status": "nr",
      "title": "Kanarek XLK",
-     "sub": "+6,85% wobec progu −2,00%",
-     "value": "+8,85 pp"
+     "sub": "+3,17% wobec progu −2,00%",
+     "value": "+5,17 pp"
     }
    ],
    "pending": [],
@@ -662,7 +683,7 @@
     ],
     [
      "Przeszło filtr trendu",
-     "4 z 10"
+     "3 z 10"
     ],
     [
      "Mianownik",
@@ -673,7 +694,7 @@
      "100% · IBTA"
     ]
    ],
-   "date": "2026-11-10"
+   "date": "2026-12-10"
   },
   "25": {
    "ranking": [
@@ -850,21 +871,6 @@
   }
  },
  "composition": [
-  {
-   "date": "2025-12-10",
-   "period": "2025-12-01",
-   "tranche": 10,
-   "best17": {
-    "IGLN": 0.8,
-    "IUIT": 0.2
-   },
-   "gpm": {
-    "CMOD": 0.2666666667,
-    "CNDX": 0.2666666667,
-    "IBTA": 0.2,
-    "IGLN": 0.2666666667
-   }
-  },
   {
    "date": "2025-12-26",
    "period": "2025-12-01",
@@ -1184,6 +1190,18 @@
    "date": "2026-11-25",
    "period": "2026-11-01",
    "tranche": 25,
+   "best17": {
+    "CSPX": 0.2,
+    "IUIT": 0.8
+   },
+   "gpm": {
+    "IBTA": 1.0
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "period": "2026-12-01",
+   "tranche": 10,
    "best17": {
     "CSPX": 0.2,
     "IUIT": 0.8
